@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐私政策 · 刷题纸 PrintPrep</title>
+<meta name="robots" content="index,follow">
+<meta name="description" content="刷题纸 PrintPrep 浏览器扩展的隐私政策：练习内容与生成的文件全部留在本机，只有激活 Pro 后才会与授权服务器通信。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <h1>刷题纸 PrintPrep 隐私政策</h1>
+  <p class="updated">最后更新：2026 年 8 月 22 日</p>
+</header>
+
+<div class="lead">
+  <p>
+    练习内容、登录信息和你生成的文件<strong>始终留在你自己的电脑上</strong>。
+    只有在你购买并激活 Pro 之后，扩展才会与授权服务器通信，而它收到的只有激活码或授权 ID，
+    外加一个随机标识。<strong>从未激活过 Pro 的用户，扩展不会联系任何服务器。</strong>
+  </p>
+</div>
+
+<section>
+  <h2>一、留在本机、从不上传的内容</h2>
+  <ul>
+    <li>练习的题目、材料、图片</li>
+    <li>你在原平台的登录状态与 Cookie</li>
+    <li>生成的打印预览与 Word 文档</li>
+    <li>你的排版偏好（字体、字号、行距、页边距、选项列数）</li>
+  </ul>
+  <p>
+    这些数据保存在浏览器本地存储中。扩展<strong>不使用</strong>浏览器账号同步功能，
+    因此它们也不会被同步到你的微软或谷歌账号。
+  </p>
+</section>
+
+<section>
+  <h2>二、扩展会读取什么</h2>
+  <p>
+    扩展只在你自己打开的练习页面上运行，读取<strong>该页面自身已经加载完成的</strong>练习内容，
+    用于在本地重新排版。
+  </p>
+  <p>
+    扩展<strong>不会</strong>主动向练习平台发起请求。如果没能读到内容，它会提示你刷新页面，
+    而不是自行去获取。
+  </p>
+  <p>
+    唯一的例外是导出 Word 时嵌入题目图片：扩展会读取<strong>已出现在当前练习内容中的</strong>图片地址，
+    不携带任何登录信息，且仅限该平台自有的图片域名。
+  </p>
+</section>
+
+<section>
+  <h2>三、什么时候会与授权服务器通信</h2>
+  <p>
+    <strong>如果你从未激活过 Pro，扩展永远不会联系任何服务器。</strong>
+    会发生通信的情况只有下面三种，没有第四种。
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时机</th><th>本次发送的内容</th></tr></thead>
+      <tbody>
+        <tr><td>你输入激活码并点击「激活」</td><td>激活码、随机安装标识</td></tr>
+        <tr><td>你点击「解绑本机」</td><td>授权 ID、随机安装标识</td></tr>
+        <tr>
+          <td><strong>自动发生</strong>：你打开扩展的设置页，且距上次校验已超过 7 天</td>
+          <td>授权 ID、随机安装标识</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    第三种<strong>不是你主动发起的</strong>，所以在这里单独写明。它用于确认这份授权是否仍然有效
+    ——例如是否已经在别处解绑、是否续过期。它只在你打开设置页时才可能发生，扩展没有后台进程，
+    不会在你不看的时候定时联网。
+  </p>
+  <p>
+    每一次通信都<strong>不携带任何 Cookie 或登录信息</strong>，也不包含任何练习内容。
+  </p>
+  <p>服务器为每份授权保存：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>数据</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>激活码（以哈希形式保存，不保存明文）</td><td>校验授权是否有效</td></tr>
+        <tr><td>随机生成的安装标识</td><td>区分不同的安装，以便授权能绑定和解绑</td></tr>
+        <tr><td>授权方案与到期时间</td><td>判断 Pro 是否在有效期内</td></tr>
+        <tr><td>最近一次校验时间</td><td>判断是否需要重新校验</td></tr>
+        <tr><td>最近一次自助换绑的时间与次数</td><td>限制换绑频率（每 30 天一次）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>安装标识是一个随机值</strong>，与你的设备型号、硬件序列号、MAC 地址、账号或任何
+    可识别你的信息都没有关系。它只用于区分安装，你可以在扩展的设置页中看到它。
+    重装系统、重装浏览器或卸载重装扩展后，它会变成一个新值。
+  </p>
+  <p>
+    服务器<strong>不会</strong>收到：练习内容、原平台账号、Cookie、学习记录、你生成的任何文件。
+  </p>
+  <p>
+    授权服务器启用了访问频率限制（用于防止有人拿激活码接口逐个试码），因此它的访问日志中会记录
+    请求方的 IP 地址。日志<strong>保留 14 天后自动删除</strong>，不与激活码或安装标识关联使用，
+    也不用于其他任何目的。处理授权的程序本身不接触 IP —— 记录发生在它前面的 Web 服务器。
+  </p>
+</section>
+
+<section>
+  <h2>四、不做的事</h2>
+  <ul>
+    <li>不含任何统计、分析或崩溃上报组件</li>
+    <li>不投放广告，不做用户画像</li>
+    <li>不向任何第三方出售或共享数据</li>
+    <li>不采集硬件指纹</li>
+  </ul>
+</section>
+
+<section>
+  <h2>五、授权服务器不可用时</h2>
+  <p>
+    扩展的设计是：<strong>服务器连不上时，你本机已有的授权保持不变。</strong>
+    即使授权服务停止运行，你已经购买的功能也会持续可用到到期日为止。
+  </p>
+  <p>
+    Pro 到期后扩展会转为免费版，但<strong>不会禁用任何已经能用的排版功能</strong>。
+  </p>
+</section>
+
+<section>
+  <h2>六、删除你的数据</h2>
+  <p>
+    在扩展设置页点击「解绑本机」，服务器上该安装标识与授权的绑定记录会被删除。
+  </p>
+  <p>
+    如果原设备已无法访问（例如已经重装），在新安装上重新输入激活码即可自动换绑，每 30 天一次；
+    超出后请通过下方方式联系并提供激活码，由人工解绑。
+  </p>
+  <p>卸载扩展会清除全部本地数据。</p>
+  <p>如需删除授权记录本身，请通过下方方式联系。</p>
+</section>
+
+<section>
+  <h2>七、联系方式</h2>
+  <p>
+    有关本政策、数据删除或授权问题，请发邮件至
+    <a href="mailto:break-it-down@qq.com">break-it-down@qq.com</a>。
+  </p>
+  <p>
+    人工解绑只需要提供激活码本身，<strong>不需要出示购买记录</strong>。
+  </p>
+</section>
+
+<section>
+  <h2>八、变更</h2>
+  <p>
+    本政策如有变更，会更新页面顶部的日期。涉及数据收集范围的实质变更，会在扩展内提示。
+  </p>
+  <p>
+    本页托管在 GitHub Pages 上，因此<strong>访问本页面这件事本身</strong>会被 GitHub 按其
+    自身的政策记录。这与扩展无关，但既然这一页的写法是「宁可多说一句」，就一并写在这里。
+  </p>
+</section>
+
+<footer><a href="../">← 全部隐私政策</a></footer>
+
+</main>
+</body>
+</html>

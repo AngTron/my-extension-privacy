@@ -1,0 +1,112 @@
+/* 各扩展隐私政策共用的样式。
+ *
+ * 同源加载，不是 CDN —— 页面打得开，这个文件就打得开，不存在「样式加载不出来」这种
+ * 半死不活的状态。但 HTML 本身仍然按「即使没有样式也读得通」来写：政策是给人看的文件，
+ * 不能依赖 CSS 才能理解。
+ *
+ * 加一页新政策时不要改这里，改这里等于同时改了所有页。 */
+
+:root {
+  --ink: #1f2430;
+  --muted: #5b6577;
+  --line: #e4e8ef;
+  --accent: #2159be;
+  --page: #f6f8fb;
+  --card: #ffffff;
+  --thead: #f8fafc;
+  --code: #f1f4f9;
+}
+
+/* 政策多半是在手机上、常常是在晚上被翻出来看的。 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6e9ef;
+    --muted: #9aa4b6;
+    --line: #2b313d;
+    --accent: #7ea9f0;
+    --page: #14171d;
+    --card: #1b1f27;
+    --thead: #222733;
+    --code: #262c37;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 48px 20px 80px;
+  color: var(--ink);
+  background: var(--page);
+  font: 16px/1.85 -apple-system, "Segoe UI", system-ui, "Microsoft YaHei", sans-serif;
+}
+
+main { max-width: 720px; margin: 0 auto; }
+
+header { margin-bottom: 32px; }
+h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.4; }
+.updated { color: var(--muted); font-size: 14px; margin: 0; }
+
+/* 一句话摘要。放在最前面，因为大多数人只会读这一段。 */
+.lead {
+  margin: 24px 0 32px;
+  padding: 18px 22px;
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+.lead p { margin: 0; }
+
+section {
+  margin-bottom: 20px;
+  padding: 22px 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+h2 { margin: 0 0 12px; font-size: 17px; }
+p { margin: 0 0 12px; }
+p:last-child, ul:last-child, table:last-child, .table-wrap:last-child { margin-bottom: 0; }
+ul { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+
+/* 窄屏上表格要自己横向滚动，而不是把整页撑宽。 */
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--thead); font-weight: 600; }
+
+code {
+  padding: 1px 6px;
+  background: var(--code);
+  border-radius: 5px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .9em;
+}
+
+footer {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+footer a { color: inherit; }
+
+/* 首页的政策清单。 */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { margin: 0 0 10px; }
+.list a {
+  display: block;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.list a:hover { border-color: var(--accent); }
+.list .name { font-weight: 600; }
+.list .desc { color: var(--muted); font-size: 14px; }
